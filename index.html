@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sommen Kampioen - Oefenen tot 10</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background-color: #f0f9ff;
+            /* Patroon achtergrond */
+            background-image: radial-gradient(#bae6fd 2px, transparent 2px);
+            background-size: 30px 30px;
+        }
+
+        /* Animaties */
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .animate-bounce-custom { animation: bounce 0.5s infinite; }
+        .animate-shake { animation: shake 0.3s ease-in-out; }
+        .animate-pop { animation: pop 0.2s ease-in-out; }
+
+        /* Custom Button Styles */
+        .number-btn {
+            box-shadow: 0 4px 0 #0284c7; /* Donkerblauw schaduwrandje */
+            transition: all 0.1s;
+        }
+        .number-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 0 0 #0284c7;
+        }
+
+        .action-btn {
+            box-shadow: 0 6px 0 rgba(0,0,0,0.15);
+            transition: all 0.1s;
+        }
+        .action-btn:active {
+            transform: translateY(6px);
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center overflow-hidden select-none">
+
+    <!-- Container voor de App -->
+    <div id="app-container" class="w-full max-w-md p-4 mx-auto">
+        
+        <!-- Start Scherm -->
+        <div id="start-screen" class="bg-white rounded-3xl shadow-xl p-8 text-center border-4 border-sky-400">
+            <div class="text-6xl mb-4">🧮</div>
+            <h1 class="text-4xl font-bold text-sky-600 mb-2">Sommen Kampioen</h1>
+            <p class="text-gray-500 text-xl mb-8">Oefen plus en min tot 10!</p>
+            
+            <button onclick="startGame()" class="action-btn w-full bg-green-500 hover:bg-green-400 text-white text-2xl font-bold py-4 rounded-2xl mb-4">
+                Starten
+            </button>
+        </div>
+
+        <!-- Spel Scherm (Standaard verborgen) -->
+        <div id="game-screen" class="hidden flex-col h-full justify-between">
+            
+            <!-- Top Bar: Score -->
+            <div class="flex justify-between items-center bg-white p-4 rounded-2xl shadow-md mb-6 border-b-4 border-gray-200">
+                <div class="flex items-center gap-2">
+                    <span class="text-3xl">⭐</span>
+                    <span id="score-display" class="text-2xl font-bold text-orange-500">0</span>
+                </div>
+                <div id="streak-badge" class="hidden bg-orange-100 text-orange-600 px-3 py-1 rounded-full font-bold text-sm">
+                    🔥 Superreeks!
+                </div>
+            </div>
+
+            <!-- De Som -->
+            <div id="question-card" class="bg-white rounded-3xl shadow-lg p-8 text-center mb-6 border-4 border-sky-200 relative overflow-hidden">
+                <div id="mascot" class="text-4xl absolute top-2 right-4 opacity-20">🦁</div>
+                
+                <div class="flex justify-center items-center gap-4 text-6xl font-bold text-slate-700 min-h-[100px]">
+                    <span id="num1">?</span>
+                    <span id="operator" class="text-sky-500">+</span>
+                    <span id="num2">?</span>
+                    <span>=</span>
+                    <span id="answer-box" class="w-20 h-20 border-b-4 border-slate-300 flex items-center justify-center text-sky-600">?</span>
+                </div>
+                
+                <p id="feedback-text" class="h-6 mt-4 text-lg font-bold text-gray-400">Kies het juiste antwoord</p>
+            </div>
+
+            <!-- Nummerblok (Invoer) -->
+            <div class="grid grid-cols-3 gap-3">
+                <!-- Knoppen 1-9 -->
+                <button onclick="checkAnswer(1)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">1</button>
+                <button onclick="checkAnswer(2)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">2</button>
+                <button onclick="checkAnswer(3)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">3</button>
+                <button onclick="checkAnswer(4)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">4</button>
+                <button onclick="checkAnswer(5)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">5</button>
+                <button onclick="checkAnswer(6)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">6</button>
+                <button onclick="checkAnswer(7)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">7</button>
+                <button onclick="checkAnswer(8)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">8</button>
+                <button onclick="checkAnswer(9)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">9</button>
+                
+                <!-- Onderste rij: 0, 10 en Stop -->
+                <button onclick="checkAnswer(0)" class="number-btn bg-sky-400 hover:bg-sky-300 text-white text-3xl font-bold py-4 rounded-xl">0</button>
+                <button onclick="checkAnswer(10)" class="number-btn bg-purple-400 hover:bg-purple-300 text-white text-3xl font-bold py-4 rounded-xl">10</button>
+                <button onclick="showStartScreen()" class="action-btn bg-red-100 hover:bg-red-200 text-red-500 text-xl font-bold py-4 rounded-xl">Stop</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Spelvariabelen
+        let currentAnswer = 0;
+        let score = 0;
+        let streak = 0;
+        let isProcessing = false; // Voorkomt dubbel klikken tijdens animaties
+
+        const startScreen = document.getElementById('start-screen');
+        const gameScreen = document.getElementById('game-screen');
+        const scoreDisplay = document.getElementById('score-display');
+        const num1El = document.getElementById('num1');
+        const num2El = document.getElementById('num2');
+        const operatorEl = document.getElementById('operator');
+        const answerBox = document.getElementById('answer-box');
+        const questionCard = document.getElementById('question-card');
+        const feedbackText = document.getElementById('feedback-text');
+        const streakBadge = document.getElementById('streak-badge');
+        const mascot = document.getElementById('mascot');
+
+        // Mascottes voor variatie
+        const mascots = ['🦁', '🐯', '🐸', '🐼', '🐙', '🦄', '🦖'];
+
+        // Start het spel
+        function startGame() {
+            score = 0;
+            streak = 0;
+            updateScore();
+            startScreen.classList.add('hidden');
+            gameScreen.classList.remove('hidden');
+            gameScreen.classList.add('flex');
+            generateQuestion();
+        }
+
+        // Terug naar start
+        function showStartScreen() {
+            gameScreen.classList.add('hidden');
+            gameScreen.classList.remove('flex');
+            startScreen.classList.remove('hidden');
+        }
+
+        // Genereer een nieuwe som
+        function generateQuestion() {
+            isProcessing = false;
+            resetCardStyles();
+            
+            // Random mascotte
+            mascot.textContent = mascots[Math.floor(Math.random() * mascots.length)];
+
+            // Bepaal type som: 0 = plus, 1 = min
+            const type = Math.random() > 0.5 ? 'plus' : 'min';
+
+            let n1, n2;
+
+            if (type === 'plus') {
+                // Zorg dat de som niet hoger is dan 10
+                n1 = Math.floor(Math.random() * 11); // 0-10
+                n2 = Math.floor(Math.random() * (11 - n1)); // rest tot 10
+                currentAnswer = n1 + n2;
+                operatorEl.textContent = '+';
+                operatorEl.className = 'text-sky-500';
+            } else {
+                // Zorg dat de uitkomst niet negatief is
+                n1 = Math.floor(Math.random() * 11); // 0-10
+                n2 = Math.floor(Math.random() * (n1 + 1)); // 0 tot n1
+                currentAnswer = n1 - n2;
+                operatorEl.textContent = '-';
+                operatorEl.className = 'text-orange-500';
+            }
+
+            num1El.textContent = n1;
+            num2El.textContent = n2;
+            answerBox.textContent = '?';
+            answerBox.className = 'w-20 h-20 border-b-4 border-slate-300 flex items-center justify-center text-slate-300';
+        }
+
+        // Controleer het antwoord
+        function checkAnswer(userAnswer) {
+            if (isProcessing) return;
+
+            if (userAnswer === currentAnswer) {
+                handleCorrect();
+            } else {
+                handleIncorrect();
+            }
+        }
+
+        // Bij goed antwoord
+        function handleCorrect() {
+            isProcessing = true;
+            score++;
+            streak++;
+            updateScore();
+
+            // Visuele feedback
+            answerBox.textContent = currentAnswer;
+            answerBox.className = 'w-20 h-20 border-b-4 border-green-500 bg-green-100 rounded-xl flex items-center justify-center text-green-600 animate-pop';
+            feedbackText.textContent = getRandomPraise();
+            feedbackText.className = 'h-6 mt-4 text-lg font-bold text-green-500';
+            
+            questionCard.classList.add('border-green-400');
+            
+            // Wacht even en dan nieuwe som
+            setTimeout(generateQuestion, 1200);
+        }
+
+        // Bij fout antwoord
+        function handleIncorrect() {
+            streak = 0;
+            updateScore();
+            
+            // Visuele feedback (schudden)
+            questionCard.classList.add('animate-shake', 'border-red-400');
+            feedbackText.textContent = "Bijna! Probeer nog eens.";
+            feedbackText.className = 'h-6 mt-4 text-lg font-bold text-red-500';
+            
+            // Verwijder de animatie class na afloop zodat hij opnieuw kan spelen
+            setTimeout(() => {
+                questionCard.classList.remove('animate-shake', 'border-red-400');
+                questionCard.classList.add('border-sky-200'); // Terug naar blauw
+            }, 500);
+        }
+
+        // Reset stijlen voor nieuwe vraag
+        function resetCardStyles() {
+            questionCard.className = 'bg-white rounded-3xl shadow-lg p-8 text-center mb-6 border-4 border-sky-200 relative overflow-hidden';
+            feedbackText.textContent = "Kies het juiste antwoord";
+            feedbackText.className = 'h-6 mt-4 text-lg font-bold text-gray-400';
+        }
+
+        // Update score en streak badge
+        function updateScore() {
+            scoreDisplay.textContent = score;
+            if (streak > 2) {
+                streakBadge.classList.remove('hidden');
+                streakBadge.textContent = `🔥 ${streak} op een rij!`;
+            } else {
+                streakBadge.classList.add('hidden');
+            }
+        }
+
+        // Willekeurige complimentjes
+        function getRandomPraise() {
+            const praises = ["Goed zo! 🌟", "Fantastisch! 🎉", "Rekenheld! 🚀", "Super! 👍", "Ga zo door! 🔥"];
+            return praises[Math.floor(Math.random() * praises.length)];
+        }
+    </script>
+</body>
+</html>
